@@ -1,0 +1,33 @@
+MIMO Dataset Structure (benchmark_mirf)
+========================================
+
+DIRECTORIES:
+- lab/              : Laboratory images (controlled settings)
+  - srgb8bit/      : 58 images (8-bit preview)
+  - img/           : 58 images (16-bit original)
+  - groundtruth/   : 58 pixel-wise illuminant maps
+  - masks/         : Masks for dark regions
+
+- realworld/       : Real-world images (various environments)
+  - srgb8bit/     : 20 images (8-bit preview)
+  - img/           : 20 images (16-bit original)
+  - groundtruth/   : 20 pixel-wise illuminant maps
+  - masks/         : Masks (if any)
+
+TOTAL: 78 images (58 lab + 20 realworld)
+
+GROUND TRUTH FORMAT:
+- Pixel-wise RGB images (452×302 pixels)
+- Each pixel = illuminant RGB at that location
+- Values: 0-102 (8-bit scaled)
+- Black pixels (0,0,0) = no information (too dark)
+
+LAB IMAGE NAMING:
+- Format: object_illum1_illum2.png
+- Examples: bmug_b_r.png = blue mug, blue and red illuminants
+- Letters: w=white, r=red, b=blue, n=none
+
+REALWORLD IMAGES:
+- 20 scenes with mixed lighting
+- Names: poster.png, bike.png, cameras.png, etc.
+
